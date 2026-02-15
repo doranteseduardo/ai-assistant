@@ -1,0 +1,59 @@
+{
+  "name": "ai-assistant",
+  "version": "1.0.0",
+  "description": "Headless AI assistant with RAG memory, function calling, and multimodal support",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "tsc",
+    "start": "bun dist/index.js",
+    "test": "jest",
+    "cli": "bun run src/interfaces/cli.ts",
+    "telegram": "bun run src/interfaces/telegram.ts",
+    "api": "bun run src/interfaces/api.ts",
+    "bun:cli": "bun run src/interfaces/cli.ts",
+    "bun:telegram": "bun run src/interfaces/telegram.ts",
+    "bun:api": "bun run src/interfaces/api.ts",
+    "build:exe:cli": "bun build ./src/interfaces/cli.ts --compile --minify --outfile builds/ai-assistant",
+    "build:exe:telegram": "bun build ./src/interfaces/telegram.ts --compile --minify --outfile builds/ai-telegram",
+    "build:exe:api": "bun build ./src/interfaces/api.ts --compile --minify --outfile builds/ai-api",
+    "build:exe:all": "mkdir -p builds && bun run build:exe:cli && bun run build:exe:telegram && bun run build:exe:api",
+    "install:global": "sudo cp builds/ai-assistant /usr/local/bin/ai-assistant && sudo chmod +x /usr/local/bin/ai-assistant"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "rag",
+    "memory",
+    "telegram-bot",
+    "llm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "openai": "^4.0.0",
+    "better-sqlite3": "^9.0.0",
+    "telegraf": "^4.15.0",
+    "uuid": "^9.0.0",
+    "zod": "^3.22.0",
+    "dotenv": "^16.3.0",
+    "commander": "^11.1.0",
+    "express": "^4.18.0",
+    "winston": "^3.11.0",
+    "sharp": "^0.33.0",
+    "screenshot-desktop": "^1.12.7",
+    "say": "^0.16.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/node": "^20.10.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/express": "^4.17.0",
+    "@types/uuid": "^9.0.0",
+    "tsx": "^4.7.0",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.0",
+    "ts-jest": "^29.1.0"
+  }
+}
