@@ -1,122 +1,77 @@
-# AI Assistant - Headless TypeScript Service
+<div align="center">
 
-A headless AI assistant with RAG memory, dynamic personality, function calling, and multimodal support. Built with TypeScript and powered by Bun for blazing-fast performance.
+# AI Assistant
 
-⚡ **3x faster startup** | 📦 **Standalone executables** | 🤖 **23 AI functions** | 🧠 **Smart memory**
+**A headless TypeScript AI assistant with RAG memory and multi-interface support**
+
+[![Bun](https://img.shields.io/badge/Bun-runtime-fbf0df?style=flat-square&logo=bun)](https://bun.sh/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![SQLite](https://img.shields.io/badge/SQLite-memory-003B57?style=flat-square&logo=sqlite)](https://www.sqlite.org/)
+[![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
+
+Headless AI assistant with RAG memory, 23 function-calling tools, and three interfaces: CLI, Telegram bot, and REST API. Runs entirely locally via LM Studio with GLM-4.6V-Flash. Compiles to standalone executables (~58 MB) with no runtime dependencies.
+
+</div>
 
 ---
 
-## Quick Start
+## What it does
+
+| Interface | Description |
+|---|---|
+| **CLI** | Interactive terminal chat with all features enabled |
+| **Telegram bot** | Mobile/desktop messaging via Telegraf; supports photo analysis |
+| **REST API** | HTTP endpoints for custom clients (port 3000) |
+
+| AI capability | Description |
+|---|---|
+| **RAG memory** | SQLite with semantic search — conversation history persists across sessions |
+| **23 functions** | Tasks, habits, notes, Git, shell, OS control, screen capture, code review, TTS |
+| **Dynamic personality** | 13 emotional states that evolve with context |
+| **Learning system** | Adapts to user patterns, project context, and recurring errors |
+
+---
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Runtime | Bun (or Node.js) |
+| Language | TypeScript |
+| Database | SQLite (`bun:sqlite`) |
+| LLM | LM Studio local server (OpenAI-compatible) — GLM-4.6V-Flash |
+| Bot framework | Telegraf (Telegram) |
+| API | Express |
+
+---
+
+## Getting started
+
+### Prerequisites
+
+- [Bun](https://bun.sh/) (`curl -fsSL https://bun.sh/install | bash`)
+- [LM Studio](https://lmstudio.ai/) running on `localhost:1234` with GLM-4.6V-Flash loaded
 
 ```bash
-# Install Bun
-curl -fsSL https://bun.sh/install | bash
-
-# Clone and setup
-git clone <repository-url>
-cd ai-assistant
 bun install
+cp .env.example .env   # Set LM Studio URL and Telegram bot token
 
-# Configure
-cp .env.example .env
-nano .env  # Add your LM Studio URL and Telegram token
-
-# Run
 bun run cli        # CLI interface
-bun run telegram   # Telegram bot
-bun run api        # REST API
-```
-
-**Prerequisites:** [LM Studio](https://lmstudio.ai/) running with GLM-4.6V-Flash model
-
----
-
-## Features
-
-### 🧠 Core AI
-- **Enhanced Memory (RAG)** - SQLite with semantic search
-- **Dynamic Personality** - 13 emotional states that evolve
-- **Proactive Behavior** - Event detection and suggestions
-- **Learning System** - Adapts to your patterns
-
-### 🔧 Function Calling (23 Tools)
-- **Productivity** - Tasks, habits, notes
-- **Automation** - Git, shell commands, OS control
-- **Screen Awareness** - Capture and analyze your screen
-- **Code Review** - Automated analysis
-- **Voice** - Text-to-speech output
-
-### 💬 Interfaces
-- **CLI** - Command-line chat
-- **Telegram Bot** - Mobile/desktop messaging
-- **REST API** - HTTP endpoints for custom clients
-
----
-
-## Usage
-
-### Development Mode
-```bash
-bun run cli        # All features enabled
 bun run telegram   # Telegram bot
 bun run api        # REST API (port 3000)
 ```
 
-### Standalone Executables
+### Standalone executables
+
 ```bash
-# Build
 bun run build:exe:all
 
-# Run (no dependencies needed!)
-./builds/ai-assistant    # CLI (58 MB)
-./builds/ai-telegram     # Telegram (58 MB)
-./builds/ai-api          # API (59 MB)
+./builds/ai-assistant    # CLI (58 MB, no dependencies)
+./builds/ai-telegram     # Telegram bot
+./builds/ai-api          # REST API
 
 # Install globally
 sudo cp builds/ai-assistant /usr/local/bin/
-ai-assistant  # Use from anywhere!
-```
-
----
-
-## Documentation
-
-- **[Setup Guide](SETUP.md)** - Detailed installation
-- **[Telegram Setup](docs/guides/telegram.md)** - Set up Telegram bot
-- **[Bun Guide](docs/guides/bun.md)** - Standalone builds
-- **[Deployment](docs/deployment.md)** - Deployment options
-- **[More docs →](docs/)**
-
----
-
-## Example Usage
-
-### CLI
-```bash
-$ bun run cli
-
-You: Hello! How are you?
-AI: Hello! I'm feeling energetic and focused! 😊 How can I help?
-
-You: Create a task to finish the report
-AI: ✅ Task created: "Finish the report" (ID: task_abc123)
-
-You: What's on my screen?
-AI: [Captures and analyzes screenshot using native screencapture]
-    I can see a code editor with TypeScript...
-```
-
-### Telegram Bot
-```
-You: /start
-Bot: Hello! I'm your AI assistant. How can I help?
-
-You: Create a habit to exercise daily
-Bot: ✅ Habit created: "Exercise daily" (Frequency: daily)
-
-You: [Send photo of code]
-    What does this do?
-Bot: This code implements a REST API endpoint...
 ```
 
 ---
@@ -124,67 +79,55 @@ Bot: This code implements a REST API endpoint...
 ## Architecture
 
 ```
-┌─────────────────────────────────────────┐
-│         Interfaces (Choose One)         │
-│  CLI  │  Telegram Bot  │  REST API      │
-└─────────────┬───────────────────────────┘
-              │
-┌─────────────▼───────────────────────────┐
-│        AI Coordinator                   │
-│  • Memory (RAG) • Personality           │
-│  • Function Registry • Learning         │
-└─────────────┬───────────────────────────┘
-              │
-┌─────────────▼───────────────────────────┐
-│        LLM (LM Studio)                  │
-│  GLM-4.6V-Flash (Vision + Functions)    │
-└─────────────────────────────────────────┘
+ai-assistant/
+├── src/
+│   ├── interfaces/
+│   │   ├── cli.ts               # Terminal chat
+│   │   ├── telegram.ts          # Telegraf bot
+│   │   └── api.ts               # Express REST API
+│   ├── ai/
+│   │   ├── coordinator.ts       # Central AI orchestrator
+│   │   ├── memory.ts            # RAG — SQLite + semantic search
+│   │   ├── personality.ts       # 13 emotional states
+│   │   ├── functions.ts         # 23 tool definitions
+│   │   └── learning.ts          # Pattern learning system
+│   └── utils/
+│       ├── screen.ts            # Screen capture (macOS screencapture)
+│       └── tts.ts               # Text-to-speech
+├── builds/                      # Compiled standalone executables
+└── .env.example
 ```
-
----
-
-## Tech Stack
-
-- **Runtime:** Bun (or Node.js)
-- **Language:** TypeScript
-- **Database:** SQLite (bun:sqlite)
-- **LLM:** LM Studio (local) / OpenAI API compatible
-- **Bot Framework:** Telegraf (Telegram)
-- **API:** Express
 
 ---
 
 ## Performance
 
 | Metric | Node.js | Bun |
-|--------|---------|-----|
-| Startup | 500ms | 150ms ⚡ |
-| Install | 30s | 1s 🚀 |
-| Executable | N/A | 58 MB 📦 |
-| Dependencies | node_modules | None (standalone) |
+|---|---|---|
+| Startup | ~500 ms | ~150 ms |
+| Install | ~30 s | ~1 s |
+| Executable | N/A | 58 MB |
 
 ---
 
-## Contributing
+## Roadmap
 
-This is a personal project, but suggestions are welcome! Open an issue or PR.
-
----
-
-## License
-
-MIT License - See LICENSE file
-
----
-
-## Quick Links
-
-- 📖 [Full Documentation](docs/)
-- 🚀 [Setup Guide](SETUP.md)
-- 🤖 [Telegram Setup](docs/guides/telegram.md)
-- ⚡ [Bun Guide](docs/guides/bun.md)
-- 📋 [Changelog](CHANGELOG.md)
+```
+[x] CLI interface
+[x] Telegram bot with photo support
+[x] REST API
+[x] RAG memory (SQLite + semantic search)
+[x] 23 function-calling tools
+[x] Dynamic personality (13 states)
+[x] Standalone executables via bun build --compile
+[x] Learning system (user patterns, error patterns)
+[ ] Web UI
+[ ] Voice input
+[ ] Plugin system for custom tools
+```
 
 ---
 
-**Built with ❤️ using Bun, TypeScript, and GLM-4.6V-Flash**
+<div align="center">
+  <sub>MIT License · Personal project</sub>
+</div>
