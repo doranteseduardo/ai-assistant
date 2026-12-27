@@ -15,7 +15,6 @@
 ## Advanced
 
 - **[Deployment](deployment.md)** - Deployment options comparison
-- **[Archive](archive/)** - Historical documentation and migration notes
 
 ## Main Documentation
 

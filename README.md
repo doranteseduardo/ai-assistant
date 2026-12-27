@@ -7,7 +7,7 @@
 [![Bun](https://img.shields.io/badge/Bun-runtime-fbf0df?style=flat-square&logo=bun)](https://bun.sh/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-memory-003B57?style=flat-square&logo=sqlite)](https://www.sqlite.org/)
-[![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
+![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
 
 Headless AI assistant with RAG memory, 23 function-calling tools, and three interfaces: CLI, Telegram bot, and REST API. Runs entirely locally via LM Studio with GLM-4.6V-Flash. Compiles to standalone executables (~58 MB) with no runtime dependencies.
 
